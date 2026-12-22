@@ -1,0 +1,39 @@
+name: Probar una ISO publicada
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Etiqueta de la publicación
+        default: prueba-7
+      red:
+        description: Internet en las máquinas virtuales
+        type: choice
+        options: ["si", "no"]
+permissions:
+  contents: write
+concurrency: probar
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /mnt/uk 2>/dev/null || sudo install -d -o "$USER" /mnt/uk; tar -xzf ukrainianos.tar.gz -C /mnt/uk
+          gh release download "${{ inputs.version }}" --repo "$GITHUB_REPOSITORY" --pattern '*.iso' --dir /mnt/uk/iso
+          sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 ovmf socat netpbm
+      - name: Probar
+        run: sudo RED=${{ inputs.red }} ./prueba.sh /mnt/uk/iso/*.iso capturas
+        working-directory: /mnt/uk
+      - name: Dejar las capturas en la rama "capturas"
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo chown -R "$USER" /mnt/uk/capturas; cd /mnt/uk/capturas
+          git init -q -b capturas; git add -A
+          git -c user.name=UkrainianOS -c user.email=actions@users.noreply.github.com commit -qm "Prueba de ${{ inputs.version }}"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" capturas
