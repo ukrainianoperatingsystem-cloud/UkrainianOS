@@ -33,7 +33,7 @@ jobs:
       - name: Preparar Debian 13
         run: |
           docker run -d --name debian --privileged -v /mnt/uk:/uk -v "$PWD:/repo" -w /uk debian:trixie sleep infinity
-          docker exec debian sh -c 'apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends sudo live-build linux-source-6.12 linux-config-6.12 build-essential bc bison flex libelf-dev libssl-dev libdw-dev debhelper rsync kmod cpio python3 librsvg2-bin netpbm curl ca-certificates xz-utils'
+          docker exec debian sh -c 'apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends sudo live-build linux-source-6.12 linux-config-6.12 build-essential bc bison flex libelf-dev libssl-dev libdw-dev debhelper rsync kmod cpio python3 librsvg2-bin netpbm curl ca-certificates xz-utils zstd'
       - name: Generar la ISO
         run: |
           docker exec debian sh -c 'mkdir -p /uk/salida/amd64 && rm -rf /uk/salida/amd64/kernel && if [ -d /repo/kernel-hecho ]; then cp -r /repo/kernel-hecho /uk/salida/amd64/kernel; else mkdir /uk/salida/amd64/kernel; echo amd64 > /uk/salida/amd64/kernel/kernelrelease; fi'
@@ -57,5 +57,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sudo chown -R "$USER" /mnt/uk/salida; cd /mnt/uk/salida/amd64; set -- *.iso
-          if [ "$(stat -c %s "$1")" -gt 2000000000 ]; then split -b 1900M -d "$1" "$1.parte"; rm "$1"; fi
+          if [ "$(stat -c %s "$1")" -ge 2147483648 ]; then split -b 1900M -d "$1" "$1.parte"; rm "$1"; fi
           gh release create "prueba-${{ github.run_number }}" ukranianos-1.0* SHA256SUMS --repo "$GITHUB_REPOSITORY" --prerelease --title "UkranianOS 1.0, prueba ${{ github.run_number }}" --notes "ISO para PC con Intel o AMD de 64 bits. Versión de prueba."
