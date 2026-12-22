@@ -51,6 +51,16 @@ jobs:
           name: capturas
           path: /mnt/uk/capturas
           if-no-files-found: ignore
+      - name: Dejar las capturas en la rama "capturas"
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo chown -R "$USER" /mnt/uk/capturas; cp iso.log /mnt/uk/capturas/ 2>/dev/null || true; cd /mnt/uk/capturas
+          git init -q -b capturas; git add -A
+          git -c user.name=UkranianOS -c user.email=actions@users.noreply.github.com commit -qm "Prueba ${{ github.run_number }}"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" capturas
       - name: Publicar la ISO en este repositorio
         if: inputs.kernel == 'propio'
         env:
