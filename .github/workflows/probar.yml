@@ -3,14 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Etiqueta de la publicación
-        default: prueba-7
+        description: Etiqueta de la publicación, o número interno de una compilación
       red:
         description: Internet en las máquinas virtuales
         type: choice
         options: ["si", "no"]
 permissions:
   contents: write
+  actions: read
 concurrency: probar
 jobs:
   probar:
@@ -23,7 +23,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /mnt/uk 2>/dev/null || sudo install -d -o "$USER" /mnt/uk; tar -xzf ukrainianos.tar.gz -C /mnt/uk
-          gh release download "${{ inputs.version }}" --repo "$GITHUB_REPOSITORY" --pattern '*.iso' --dir /mnt/uk/iso
+          case "${{ inputs.version }}" in
+            [0-9]*) gh run download "${{ inputs.version }}" --repo "$GITHUB_REPOSITORY" --name iso --dir /mnt/uk/iso ;;
+            *) gh release download "${{ inputs.version }}" --repo "$GITHUB_REPOSITORY" --pattern '*.iso' --dir /mnt/uk/iso ;;
+          esac
           sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 ovmf socat netpbm
       - name: Probar
         run: sudo RED=${{ inputs.red }} ./prueba.sh /mnt/uk/iso/*.iso capturas
