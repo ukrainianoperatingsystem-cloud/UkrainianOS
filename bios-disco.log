@@ -1,0 +1,39 @@
+SISTEMA UkrainianOS 1.0 (Соняшник)
+KERNEL 6.12.122-ukrainianos
+/dev/vda1 ext4 30,9G
+BOOT_IMAGE=/boot/vmlinuz-6.12.122-ukrainianos root=UUID=0f708799-c17e-45fc-88fa-25eae61ef68b ro quiet splash
+LANG=es_ES.UTF-8
+LC_ADDRESS=es_ES.UTF-8
+LC_IDENTIFICATION=es_ES.UTF-8
+LC_MEASUREMENT=es_ES.UTF-8
+LC_MONETARY=es_ES.UTF-8
+LC_NAME=es_ES.UTF-8
+LC_NUMERIC=es_ES.UTF-8
+LC_PAPER=es_ES.UTF-8
+LC_TELEPHONE=es_ES.UTF-8
+LC_TIME=es_ES.UTF-8
+# KEYBOARD CONFIGURATION FILE
+
+# Consult the keyboard(5) manual page.
+
+XKBMODEL="pc105"
+XKBLAYOUT="es"
+XKBVARIANT=""
+BACKSPACE="guess"
+Europe/Madrid
+/usr/share/zoneinfo/Europe/Madrid
+--- servicios con fallos
+[?1h=[K[?1l>--- menú
+menuentry 'UkrainianOS GNU/Linux' --class ukrainianos --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-0f708799-c17e-45fc-88fa-25eae61ef68b' {
+submenu 'Advanced options for UkrainianOS GNU/Linux' $menuentry_id_option 'gnulinux-advanced-0f708799-c17e-45fc-88fa-25eae61ef68b' {
+--- arranque
+Startup finished in 2.321s (kernel) + 2.289s (userspace) = 4.611s 
+graphical.target reached after 2.289s in userspace.
+--- restos del modo de prueba
+/home:
+prueba
+
+/home/prueba/Escritorio:
+VIVO kwin_wayland
+VIVO plasmashell
+INSTALADO_OK

@@ -1,0 +1,196 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+SISTEMA UkrainianOS 1.0 (Соняшник)
+KERNEL 6.12.122-ukrainianos
+USUARIO ukrainian
+IDIOMA LANG=es_ES.UTF-8 
+--- servicios con fallos
+[?1h=[K[?1l>--- errores
+      2 Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+      1 The group `scanner' does not exist.
+      1 The group `powerdev' does not exist.
+      1 The group `debian-tor' does not exist.
+      1 bpf-restrict-fs: Failed to load BPF object: No such process
+--- memoria y zram
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            3920        1595        1085         178        1643        2325
+Inter:          1959           0        1959
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition 1,9G   0B  100
+net.ipv4.tcp_congestion_control = bbr
+--- arranque
+Startup finished in 3.032s (kernel) + 11.802s (userspace) = 14.834s 
+graphical.target reached after 11.793s in userspace.
+8.707s ldconfig.service
+4.785s live-config.service
+1.188s console-setup.service
+1.073s dev-sr0.device
+ 566ms dev-loop0.device
+ 458ms accounts-daemon.service
+ 443ms NetworkManager.service
+ 389ms udisks2.service
+--- tema
+LookAndFeelPackage=org.ukrainianos.day
+ColorScheme=UkrainianDay
+Theme=UkrainianOS
+FOTO archivos
+FOTO ajustes
+FOTO navegador
+FOTO instalador
+VIVO kwin_wayland
+VIVO plasmashell
+VIVO calamares
+ESCRITORIO_OK
+INSTALANDO en /tmp/calamares-root-9pzozill
+--- instalador
+2026-12-22 - 23:59:04 [6]:     .. Written XKBMODEL "pc105" ; XKBLAYOUT "es" ; XKBVARIANT "" to /etc/default/keyboard file "/tmp/calamares-root-9pzozill/etc/default/keyboard" 0 
+2026-12-22 - 23:59:04 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:04 [6]:     Starting job "localecfg" ( 20 / 41 ) 
+2026-12-22 - 23:59:05 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:05 [6]:     .. Running QList("locale-gen") 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "/tmp/calamares-root-9pzozill/etc/locale.gen done" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "/tmp/calamares-root-9pzozill/etc/locale.conf done" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "/tmp/calamares-root-9pzozill/etc/default done" 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "Configurando usuarios <pre> sudo</pre>…" ( 21 / 41 ) 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "Preparando grupos..." ( 22 / 41 ) 
+2026-12-22 - 23:59:10 [6]:     .. Running QList("groupadd", "lpadmin") 
+2026-12-22 - 23:59:10 [6]:     .. Running QList("groupadd", "scanner") 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "Crear el usuario prueba" ( 23 / 41 ) 
+2026-12-22 - 23:59:10 [6]: virtual Calamares::JobResult CreateUserJob::exec()
+2026-12-22 - 23:59:10 [6]:     [CREATEUSER]: creating user 
+2026-12-22 - 23:59:10 [6]:     .. Running QList("useradd", "-m", "-U", "-s", "/bin/bash", "-c", "prueba", "prueba") 
+2026-12-22 - 23:59:10 [6]:     .. Running "usermod" "-aG" "cdrom,floppy,sudo,audio,dip,video,plugdev,netdev,lpadmin,scanner,bluetooth" "prueba" 
+2026-12-22 - 23:59:10 [6]:     .. Running QList("chown", "-R", "prueba:prueba", "/home/prueba") 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "Definir contraseña para el usuario prueba." ( 24 / 41 ) 
+2026-12-22 - 23:59:10 [6]:     .. Running "usermod" "-p" "$y$j9T$o7nfo/Dgy9abnwnQ/b7DN.$qiE65RUEjurIOs19LcUodDBGE7TFWOIGwnNMyTVrJ.1" "prueba" 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "Definir contraseña para el usuario root." ( 25 / 41 ) 
+2026-12-22 - 23:59:10 [6]:     .. Running "usermod" "-p" "!" "root" 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "Hostname: prueba-standardpc" ( 26 / 41 ) 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "displaymanager" ( 27 / 41 ) 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "slim selected but not installed" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "lightdm selected but not installed" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "gdm selected but not installed" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "mdm selected but not installed" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "lxdm selected but not installed" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "kdm has 0 implementation classes." 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "kdm selected but not installed" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "Using rootMountPoint '/tmp/calamares-root-9pzozill'" 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: ".. selected DE plasma" 
+2026-12-22 - 23:59:10 [2]: Calamares::Python::Object Calamares::Python::GlobalStorageProxy::value(const std::string&) const
+2026-12-22 - 23:59:10 [2]:     WARNING: Unknown GS key autoLoginUser 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: "Unsetting autologin." 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "networkcfg" ( 28 / 41 ) 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:10 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:10 [6]:     Starting job "hwclock" ( 29 / 41 ) 
+2026-12-22 - 23:59:10 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:10 [6]:     .. Running QList("hwclock", "--systohc", "--utc") 
+2026-12-22 - 23:59:11 [6]: [PYTHON JOB]: "Hwclock set using RTC method." 
+2026-12-22 - 23:59:11 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:11 [6]:     Starting job "services-systemd" ( 30 / 41 ) 
+2026-12-22 - 23:59:11 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:11 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:11 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-bootloader-config'" ( 31 / 41 ) 
+2026-12-22 - 23:59:11 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-bootloader-config") 
+2026-12-22 - 23:59:14 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:14 [6]:     Starting job "grubcfg" ( 32 / 41 ) 
+2026-12-22 - 23:59:14 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:14 [6]:     .. Running QList("sh", "-c", "which dracut") 
+2026-12-22 - 23:59:14 [6]:     .. Target cmd: QList("sh", "-c", "which dracut") Exit code: 1 (no output) 
+2026-12-22 - 23:59:14 [6]:     .. Running QList("sh", "-c", "which plymouth") 
+2026-12-22 - 23:59:14 [6]:     .. Running QList("sh", "-c", "grep -q \"^HOOKS.*systemd\" /etc/mkinitcpio.conf") 
+2026-12-22 - 23:59:14 [6]:     .. Target cmd: QList("sh", "-c", "grep -q \"^HOOKS.*systemd\" /etc/mkinitcpio.conf") Exit code: 2 output:
+grep: /etc/mkinitcpio.conf: No such file or directory
+2026-12-22 - 23:59:14 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:14 [6]:     Starting job "bootloader" ( 33 / 41 ) 
+2026-12-22 - 23:59:14 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:14 [6]: [PYTHON JOB]: "Bootloader: grub (efi)" 
+2026-12-22 - 23:59:14 [6]:     .. Running QList("grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=UkrainianOS", "--force") 
+2026-12-22 - 23:59:15 [6]: [PYTHON JOB]: "UEFI Fallback: True" 
+2026-12-22 - 23:59:15 [6]: [PYTHON JOB]: "  .. installing 'bootx64.efi' fallback firmware" 
+2026-12-22 - 23:59:15 [6]:     .. Running QList("grub-mkconfig", "-o", "/boot/grub/grub.cfg") 
+2026-12-22 - 23:59:15 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:15 [6]:     Starting job "packages" ( 34 / 41 ) 
+2026-12-22 - 23:59:15 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:15 [6]: [PYTHON JOB]: "Instalar paquetes." 
+2026-12-22 - 23:59:15 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-boot") 
+2026-12-22 - 23:59:17 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-22 - 23:59:18 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-boot-initramfs-tools") 
+2026-12-22 - 23:59:18 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-22 - 23:59:19 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-config") 
+2026-12-22 - 23:59:20 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-22 - 23:59:21 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-config-systemd") 
+2026-12-22 - 23:59:22 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-22 - 23:59:23 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "live-tools") 
+2026-12-22 - 23:59:23 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-22 - 23:59:23 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "calamares-settings-debian") 
+2026-12-22 - 23:59:24 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-22 - 23:59:26 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "remove", "calamares") 
+2026-12-22 - 23:59:28 [6]:     .. Running QList("apt-get", "--purge", "-q", "-y", "autoremove") 
+2026-12-22 - 23:59:29 [6]: [PYTHON JOB]: "Pretty name: Instalar paquetes., setting progress.." 
+2026-12-22 - 23:59:29 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:29 [6]:     Starting job "plymouthcfg" ( 35 / 41 ) 
+2026-12-22 - 23:59:29 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:29 [6]:     .. Running QList("sh", "-c", "which plymouth") 
+2026-12-22 - 23:59:29 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:29 [6]:     Starting job "initramfscfg" ( 36 / 41 ) 
+2026-12-22 - 23:59:29 [6]: [PYTHON JOB]: Found gettext "es_ES" in "/usr/share/locale/es_ES" 
+2026-12-22 - 23:59:29 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:29 [6]:     Starting job "Creando el «initramfs» (archivos de arranque)..." ( 37 / 41 ) 
+2026-12-22 - 23:59:29 [6]: virtual Calamares::JobResult InitramfsJob::exec()
+2026-12-22 - 23:59:29 [6]:     Updating initramfs with kernel "all" 
+2026-12-22 - 23:59:29 [6]:     .. Running QList("update-initramfs", "-k", "all", "-c", "-t") 
+2026-12-22 - 23:59:51 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:51 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-dpkg-unsafe-io -u'" ( 38 / 41 ) 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-dpkg-unsafe-io -u") 
+2026-12-22 - 23:59:51 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:51 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-sources-media -u'" ( 39 / 41 ) 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-sources-media -u") 
+2026-12-22 - 23:59:51 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:51 [6]:     Starting job "Run command '/usr/share/calamares/helpers/calamares-sources-final'" ( 40 / 41 ) 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("/bin/sh", "-c", "/usr/share/calamares/helpers/calamares-sources-final") 
+2026-12-22 - 23:59:51 [6]: virtual void Calamares::JobThread::run()
+2026-12-22 - 23:59:51 [6]:     Starting job "Desmontando sistemas de archivos..." ( 41 / 41 ) 
+2026-12-22 - 23:59:51 [6]: Calamares::JobResult unmountTargetMounts(const QString&)
+2026-12-22 - 23:59:51 [6]:     Read 8 entries from "/tmp/calamares-root-9pzozill/" 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill/sys/firmware/efi/efivars") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill/sys") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill/run/udev") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill/run") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill/proc") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill/dev/pts") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill/dev") 
+2026-12-22 - 23:59:51 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:52 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:52 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill/boot/efi") 
+2026-12-22 - 23:59:52 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:52 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:52 [6]:     .. Running QList("umount", "-lv", "/tmp/calamares-root-9pzozill") 
+2026-12-22 - 23:59:52 [6]:     .. Running QList("udevadm", "settle") 
+2026-12-22 - 23:59:52 [6]:     .. Running QList("sync") 
+2026-12-22 - 23:59:52 [6]: void Config::doNotify(bool, bool)
+2026-12-22 - 23:59:52 [6]:     Notification not sent; completion: succeeded 
+2026-12-22 - 23:59:52 [6]: void {anonymous}::PowerManagementInterface::uninhibitSleep()
+2026-12-22 - 23:59:52 [6]:     Sleep was never inhibited. 
+INSTALACION_FIN

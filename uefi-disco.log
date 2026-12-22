@@ -1,0 +1,52 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0005 "UkrainianOS" from HD(1,GPT,A2664D69-5C59-4AF7-AB96-EE12B485B5FC,0x1000,0x96000)/\EFI\UkrainianOS\grubx64.efi
+BdsDxe: starting Boot0005 "UkrainianOS" from HD(1,GPT,A2664D69-5C59-4AF7-AB96-EE12B485B5FC,0x1000,0x96000)/\EFI\UkrainianOS\grubx64.efi
+SISTEMA UkrainianOS 1.0 (Соняшник)
+KERNEL 6.12.122-ukrainianos
+/dev/vda2 ext4 30,6G
+BOOT_IMAGE=/boot/vmlinuz-6.12.122-ukrainianos root=UUID=a61645ab-135c-4e4a-9f91-94f0cc1ae666 ro quiet splash
+LANG=es_ES.UTF-8
+LC_ADDRESS=es_ES.UTF-8
+LC_IDENTIFICATION=es_ES.UTF-8
+LC_MEASUREMENT=es_ES.UTF-8
+LC_MONETARY=es_ES.UTF-8
+LC_NAME=es_ES.UTF-8
+LC_NUMERIC=es_ES.UTF-8
+LC_PAPER=es_ES.UTF-8
+LC_TELEPHONE=es_ES.UTF-8
+LC_TIME=es_ES.UTF-8
+# KEYBOARD CONFIGURATION FILE
+
+# Consult the keyboard(5) manual page.
+
+XKBMODEL="pc105"
+XKBLAYOUT="es"
+XKBVARIANT=""
+BACKSPACE="guess"
+Europe/Madrid
+/usr/share/zoneinfo/Europe/Madrid
+UEFI
+BootCurrent: 0005
+Timeout: 0 seconds
+BootOrder: 0005,0000,0002,0003,0004
+Boot0000* UiApp	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(462caa21-7614-4503-836e-8ab6f4662331)
+Boot0002* UEFI Misc Device	PciRoot(0x0)/Pci(0x3,0x0){auto_created_boot_option}
+Boot0003* UEFI Misc Device 2	PciRoot(0x0)/Pci(0x4,0x0){auto_created_boot_option}
+Boot0004* EFI Internal Shell	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(7c04a583-9e3e-4f1c-ad65-e05268d0b4d1)
+Boot0005* UkrainianOS	HD(1,GPT,a2664d69-5c59-4af7-ab96-ee12b485b5fc,0x1000,0x96000)/File(\EFI\UkrainianOS\grubx64.efi)
+/boot/efi/EFI/UkrainianOS/grubx64.efi
+/boot/efi/EFI/boot/bootx64.efi
+--- servicios con fallos
+[?1h=[K[?1l>--- menú
+menuentry 'UkrainianOS GNU/Linux' --class ukrainianos --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-a61645ab-135c-4e4a-9f91-94f0cc1ae666' {
+submenu 'Advanced options for UkrainianOS GNU/Linux' $menuentry_id_option 'gnulinux-advanced-a61645ab-135c-4e4a-9f91-94f0cc1ae666' {
+--- arranque
+Startup finished in 2.243s (kernel) + 2.712s (userspace) = 4.955s 
+graphical.target reached after 2.711s in userspace.
+--- restos del modo de prueba
+/home:
+prueba
+
+/home/prueba/Escritorio:
+VIVO kwin_wayland
+VIVO plasmashell
+INSTALADO_OK
