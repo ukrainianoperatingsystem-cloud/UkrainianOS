@@ -31,7 +31,7 @@ jobs:
             [0-9]*) gh run download "${{ inputs.version }}" --repo "$GITHUB_REPOSITORY" --name iso --dir /mnt/uk/iso ;;
             *) gh release download "${{ inputs.version }}" --repo "$GITHUB_REPOSITORY" --pattern '*.iso' --dir /mnt/uk/iso ;;
           esac
-          sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 qemu-utils ovmf socat netpbm
+          sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 qemu-utils ovmf socat netpbm grub-common
       - name: Probar
         run: sudo RED=${{ inputs.red }} PARCHES=${{ inputs.parches }} ./prueba.sh /mnt/uk/iso/*.iso capturas
         working-directory: /mnt/uk

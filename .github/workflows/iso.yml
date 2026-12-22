@@ -50,7 +50,7 @@ jobs:
           retention-days: 2
       - name: Probar el arranque
         run: |
-          sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 ovmf socat netpbm
+          sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 qemu-utils ovmf socat netpbm
           sudo ./prueba.sh /mnt/uk/salida/amd64/*.iso capturas
         working-directory: /mnt/uk
       - name: Guardar las capturas
