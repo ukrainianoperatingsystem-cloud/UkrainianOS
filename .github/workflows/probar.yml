@@ -7,7 +7,11 @@ on:
       red:
         description: Internet en las máquinas virtuales
         type: choice
-        options: ["si", "no"]
+        options: ["no", "si"]
+      parches:
+        description: Aplicar al disco instalado los últimos arreglos del proyecto
+        type: choice
+        options: ["no", "si"]
 permissions:
   contents: write
   actions: read
@@ -27,9 +31,9 @@ jobs:
             [0-9]*) gh run download "${{ inputs.version }}" --repo "$GITHUB_REPOSITORY" --name iso --dir /mnt/uk/iso ;;
             *) gh release download "${{ inputs.version }}" --repo "$GITHUB_REPOSITORY" --pattern '*.iso' --dir /mnt/uk/iso ;;
           esac
-          sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 ovmf socat netpbm
+          sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 qemu-utils ovmf socat netpbm
       - name: Probar
-        run: sudo RED=${{ inputs.red }} ./prueba.sh /mnt/uk/iso/*.iso capturas
+        run: sudo RED=${{ inputs.red }} PARCHES=${{ inputs.parches }} ./prueba.sh /mnt/uk/iso/*.iso capturas
         working-directory: /mnt/uk
       - name: Dejar las capturas en la rama "capturas"
         if: always()
