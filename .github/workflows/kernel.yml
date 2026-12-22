@@ -11,7 +11,7 @@ jobs:
       - name: Liberar espacio en segundo plano
         run: sudo sh -c "nohup rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc >/dev/null 2>&1 &"
       - name: Extraer el proyecto
-        run: mkdir -p /mnt/uk 2>/dev/null || sudo install -d -o "$USER" /mnt/uk; tar -xzf ukranianos.tar.gz -C /mnt/uk
+        run: mkdir -p /mnt/uk 2>/dev/null || sudo install -d -o "$USER" /mnt/uk; tar -xzf ukrainianos.tar.gz -C /mnt/uk
       - name: Recuperar el kernel ya compilado
         id: k
         uses: actions/cache/restore@v4

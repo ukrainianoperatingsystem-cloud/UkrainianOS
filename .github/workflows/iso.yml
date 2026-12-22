@@ -1,4 +1,4 @@
-name: Compilar UkranianOS
+name: Compilar UkrainianOS
 on:
   workflow_dispatch:
     inputs:
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extraer el proyecto
-        run: mkdir -p /mnt/uk 2>/dev/null || sudo install -d -o "$USER" /mnt/uk; tar -xzf ukranianos.tar.gz -C /mnt/uk
+        run: mkdir -p /mnt/uk 2>/dev/null || sudo install -d -o "$USER" /mnt/uk; tar -xzf ukrainianos.tar.gz -C /mnt/uk
       - name: Liberar espacio
         run: |
           df -h / /mnt
@@ -59,7 +59,7 @@ jobs:
         run: |
           sudo chown -R "$USER" /mnt/uk/capturas; cp iso.log /mnt/uk/capturas/ 2>/dev/null || true; cd /mnt/uk/capturas
           git init -q -b capturas; git add -A
-          git -c user.name=UkranianOS -c user.email=actions@users.noreply.github.com commit -qm "Prueba ${{ github.run_number }}"
+          git -c user.name=UkrainianOS -c user.email=actions@users.noreply.github.com commit -qm "Prueba ${{ github.run_number }}"
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" capturas
       - name: Publicar la ISO en este repositorio
         if: inputs.kernel == 'propio'
@@ -68,4 +68,4 @@ jobs:
         run: |
           sudo chown -R "$USER" /mnt/uk/salida; cd /mnt/uk/salida/amd64; set -- *.iso
           if [ "$(stat -c %s "$1")" -ge 2147483648 ]; then split -b 1900M -d "$1" "$1.parte"; rm "$1"; fi
-          gh release create "prueba-${{ github.run_number }}" ukranianos-1.0* SHA256SUMS --repo "$GITHUB_REPOSITORY" --prerelease --title "UkranianOS 1.0, prueba ${{ github.run_number }}" --notes "ISO para PC con Intel o AMD de 64 bits. Versión de prueba."
+          gh release create "prueba-${{ github.run_number }}" ukrainianos-1.0* SHA256SUMS --repo "$GITHUB_REPOSITORY" --prerelease --title "UkrainianOS 1.0, prueba ${{ github.run_number }}" --notes "ISO para PC con Intel o AMD de 64 bits. Versión de prueba."
