@@ -1,0 +1,61 @@
+name: Compilar UkranianOS
+on:
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: Kernel de la ISO
+        type: choice
+        options: [debian, propio]
+        default: debian
+permissions:
+  contents: write
+concurrency: iso
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraer el proyecto
+        run: mkdir -p /mnt/uk 2>/dev/null || sudo install -d -o "$USER" /mnt/uk; tar -xzf ukranianos.tar.gz -C /mnt/uk
+      - name: Liberar espacio
+        run: |
+          df -h / /mnt
+          if [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -lt 35 ]; then sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc; df -h /mnt; fi
+      - name: Recuperar el kernel ya compilado
+        id: k
+        if: inputs.kernel == 'propio'
+        uses: actions/cache/restore@v4
+        with:
+          path: kernel-hecho
+          key: kernel-amd64-${{ hashFiles('kernel.sum') }}
+          fail-on-cache-miss: true
+      - name: Preparar Debian 13
+        run: |
+          docker run -d --name debian --privileged -v /mnt/uk:/uk -v "$PWD:/repo" -w /uk debian:trixie sleep infinity
+          docker exec debian sh -c 'apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends sudo live-build linux-source-6.12 linux-config-6.12 build-essential bc bison flex libelf-dev libssl-dev libdw-dev debhelper rsync kmod cpio python3 librsvg2-bin netpbm curl ca-certificates xz-utils'
+      - name: Generar la ISO
+        run: |
+          docker exec debian sh -c 'mkdir -p /uk/salida/amd64 && rm -rf /uk/salida/amd64/kernel && if [ -d /repo/kernel-hecho ]; then cp -r /repo/kernel-hecho /uk/salida/amd64/kernel; else mkdir /uk/salida/amd64/kernel; echo amd64 > /uk/salida/amd64/kernel/kernelrelease; fi'
+          docker exec debian ./build.sh iso > iso.log 2>&1 || { grep -nE '^E:|rror:' iso.log | tail -30; tail -60 iso.log; exit 1; }
+          tail -5 iso.log; ls -lh /mnt/uk/salida/amd64
+      - name: Probar el arranque
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy qemu-system-x86 socat netpbm
+          sudo ./prueba.sh /mnt/uk/salida/amd64/*.iso capturas
+        working-directory: /mnt/uk
+      - name: Guardar las capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: /mnt/uk/capturas
+          if-no-files-found: ignore
+      - name: Publicar la ISO en este repositorio
+        if: inputs.kernel == 'propio'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo chown -R "$USER" /mnt/uk/salida; cd /mnt/uk/salida/amd64; set -- *.iso
+          if [ "$(stat -c %s "$1")" -gt 2000000000 ]; then split -b 1900M -d "$1" "$1.parte"; rm "$1"; fi
+          gh release create "prueba-${{ github.run_number }}" ukranianos-1.0* SHA256SUMS --repo "$GITHUB_REPOSITORY" --prerelease --title "UkranianOS 1.0, prueba ${{ github.run_number }}" --notes "ISO para PC con Intel o AMD de 64 bits. Versión de prueba."
